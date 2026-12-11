@@ -22,6 +22,7 @@
           <tr>
             <th scope="col">No</th>
             <th scope="col">Nama Restoran</th>
+            <th scope="col">Jenis Pesanan</th>
             <th scope="col">Jumlah Pesanan (kg)</th>
             <th scope="col">Status Pengiriman</th>
             <th scope="col">Aksi</th>
@@ -35,6 +36,7 @@
             <tr>
               <td><?= $nomor; ?></td>
               <td><?= htmlspecialchars($baris["nama_restoran"]); ?></td>
+              <td><?= htmlspecialchars($baris["jenis_pesanan"]); ?></td>
               <td><?= htmlspecialchars($baris["jumlah_kg"]); ?></td>
               <td><?= htmlspecialchars($baris["status_pengiriman"]); ?></td>
               <td>
@@ -47,7 +49,7 @@
           }
           ?>
           <?php if ($nomor === 1): ?>
-            <tr><td colspan="5">Belum ada pesanan.</td></tr>
+            <tr><td colspan="6">Belum ada pesanan.</td></tr>
           <?php endif; ?>
         </tbody>
       </table>

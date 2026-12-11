@@ -10,11 +10,13 @@
 
   if(isset($_POST['submit'])) {
     $nama_restoran = $_POST["nama_restoran"];
+    $jenis_pesanan = $_POST["jenis_pesanan"];
     $jumlah_kg = $_POST["jumlah_kg"];
     $status_pengiriman = $_POST["status_pengiriman"];
 
     $query = "UPDATE pesanan_restoran SET 
     nama_restoran = '$nama_restoran', 
+    jenis_pesanan = '$jenis_pesanan',
     jumlah_kg = $jumlah_kg, 
     status_pengiriman = '$status_pengiriman' 
     WHERE id_pesanan= $id_target";
@@ -48,6 +50,9 @@
     <form action="" method="post">
       <label for="nama_restoran">Nama restoran</label>
       <input type="text" name="nama_restoran" id="nama_restoran" value="<?= htmlspecialchars($pesanan["nama_restoran"]); ?>" required>
+
+      <label for="jenis_pesanan">Jenis pesanan</label>
+      <input type="text" name="jenis_pesanan" id="jenis_pesanan" value="<?= htmlspecialchars($pesanan["jenis_pesanan"]); ?>" required>
 
       <label for="jumlah_kg">Jumlah pesanan (kg)</label>
       <input type="number" name="jumlah_kg" id="jumlah_kg" value="<?= htmlspecialchars($pesanan["jumlah_kg"]); ?>" required>

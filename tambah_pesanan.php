@@ -3,9 +3,10 @@
 
   if(isset($_POST["submit"])){
     $nama_restoran = $_POST["nama_restoran"];
+    $jenis_pesanan = $_POST["jenis_pesanan"];
     $jumlah_kg = $_POST["jumlah_kg"];
     $status_pengiriman = $_POST["status_pengiriman"];
-    $query = "INSERT INTO pesanan_restoran(nama_restoran, jumlah_kg, status_pengiriman) VALUES ('$nama_restoran', $jumlah_kg, '$status_pengiriman')";
+    $query = "INSERT INTO pesanan_restoran(nama_restoran, jenis_pesanan, jumlah_kg, status_pengiriman) VALUES ('$nama_restoran', '$jenis_pesanan', $jumlah_kg, '$status_pengiriman')";
   
     $result = mysqli_query($koneksi, $query);
   
@@ -32,6 +33,9 @@
     <form action="" method="post">
       <label for="nama_restoran">Nama restoran</label>
       <input type="text" name="nama_restoran" id="nama_restoran" required>
+
+      <label for="jenis_pesanan">Jenis pesanan</label>
+      <input type="text" name="jenis_pesanan" id="jenis_pesanan" placeholder="Contoh: Paha fillet" required>
 
       <label for="jumlah_kg">Jumlah pesanan (kg)</label>
       <input type="number" name="jumlah_kg" id="jumlah_kg" required>
