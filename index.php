@@ -1,2 +1,3 @@
 <?php
-require __DIR__ . '/index_pesanan.php';
+header('Location: index_pesanan.php');
+exit;
